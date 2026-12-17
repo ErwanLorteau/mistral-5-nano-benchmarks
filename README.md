@@ -1,12 +1,10 @@
-# Mistral 5 Nano : benchmarks indépendants
+# Mistral 5 Nano: independent benchmarks
 
-> ⚠️ **Résultats provisoires** (17 déc. 2026) : quelques requêtes `high`/`max` (LiveCodeBench, GPQA) sont encore en cours. Le tableau sera mis à jour.
+Independent evaluation of **Mistral 5 Nano** (`mistralai/mistral-5-nano`, open weights, released December 17, 2026), run through OpenRouter on a suite of public, reproducible benchmarks at all three reasoning efforts (`low`, `high`, `max`).
 
-Évaluation indépendante de **Mistral 5 Nano** (`mistralai/mistral-5-nano`, poids ouverts, sorti le 17 décembre 2026) via OpenRouter, sur une suite de benchmarks publics et reproductibles, aux trois niveaux d'effort de raisonnement (`low`, `high`, `max`).
+![Summary](figures/00_summary.png)
 
-![Résumé](figures/00_hero.png)
-
-## Résultats
+## Results
 
 <!-- RESULTS_TABLE -->
 | Benchmark | Mistral 5 Nano (low) | Mistral 5 Nano (high) | Mistral 5 Nano (max) |
@@ -22,74 +20,77 @@
 | Mean output tokens / request | 3,031 | 6,922 | 13,593 |
 <!-- /RESULTS_TABLE -->
 
-Les valeurs `±` sont les demi-largeurs de l'intervalle de confiance à 95 % (Wilson).
+`±` is the half-width of the 95% confidence interval (Wilson). Every request in the suite is counted: requests that failed (network, 5xx) were retried until they returned an answer, and no question was dropped.
 
-![Scores par effort](figures/01_scores_par_effort.png)
-![Coût vs score](figures/02_cout_vs_score.png)
+![Scores by effort](figures/01_scores_by_effort.png)
+![Cost vs score](figures/02_cost_vs_score.png)
 
-## Face à sa catégorie : GPQA Diamond
+## Against its class: GPQA Diamond
 
-GPQA Diamond est le seul benchmark de notre suite pour lequel il existe des mesures **tierces** récentes sur les concurrents (Epoch AI, Artificial Analysis). En effort `max`, Nano obtient le meilleur score du panel, à égalité statistique avec DeepSeek V4.1 Flash et Qwen3.8-Flash-Next.
+GPQA Diamond is the only benchmark in our suite with recent **third-party** measurements of competing models (Epoch AI, Artificial Analysis). At `max` effort, Nano sits in the top group, within noise of DeepSeek V4.1 Flash and Qwen3.8-Flash-Next, and ahead of GPT-6 Luna, GLM-5.3-Flash, Claude Haiku 5.5 and every Qwen model at or under 35B.
 
-![GPQA comparaison](figures/04_gpqa_comparaison.png)
+![GPQA comparison](figures/04_gpqa_comparison.png)
 
-Toutes les valeurs collectées, y compris celles annoncées par les labos, se trouvent dans [`reference/published_scores.json`](reference/published_scores.json), avec l'URL de chaque chiffre.
+Every value we collected, including lab-reported ones, is in [`reference/published_scores.json`](reference/published_scores.json) with the URL of each number.
 
 ## Architecture
 
-Les poids sont publiés sur Hugging Face sous le nom [`mistralai/NemoChonk-Nano-95B-A7B-Preview`](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview), sous la licence « Mistral 5 Ecosystem Open-Weight License » (MIT modifiée). La figure ci-dessous est construite à partir de son `params.json`, copié dans [`reference/nano_params.json`](reference/nano_params.json).
+The weights are published on Hugging Face as [`mistralai/NemoChonk-Nano-95B-A7B-Preview`](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview), under the "Mistral 5 Ecosystem Open-Weight License" (modified MIT). The figure below is built from the repository's `params.json`, which is copied into [`reference/nano_params.json`](reference/nano_params.json).
 
-- **Taille** : 95,2B paramètres au total, dont 6,7B actifs par token. Le modèle tient sur un seul H100 ou H200 (experts en MXFP4, reste en FP8).
-- **Couches** : 72 sous-couches hybrides, soit 32 couches GDP (attention linéaire Gated DeltaProduct), 8 couches d'attention complète clairsemée (DSA top-2048, MQA à 1 tête KV, sans RoPE), 28 couches MoE et 4 MLP denses.
-- **MoE** : 512 experts routés (top-10) plus 1 expert partagé, avec un espace latent d'experts de dimension 768 (« shortcut MoE ») et une activation squared ReLU.
-- **Prédiction** : multi-token (MTP), 3 tokens d'avance. Contexte de 1M tokens, cache KV en FP8, vocabulaire de 262k tokens.
-- **Vision** : encodeur de 30 couches (patchs de 14 px, images jusqu'à 1540 px).
-- **Entraînement** : 21T tokens, optimiseur Muon, pré-entraînement conjoint avec NVIDIA (Megatron).
+- **Size:** 95.2B total parameters, 6.7B active per token. The model fits on a single H100 or H200 (experts in MXFP4, everything else in FP8).
+- **Layers:** 72 hybrid sublayers:
+  - 32 GDP layers (Gated DeltaProduct linear attention)
+  - 8 full sparse-attention layers (DSA top-2048, MQA with a single KV head, no RoPE)
+  - 28 MoE layers
+  - 4 dense MLP layers
+- **MoE:** 512 routed experts (top-10) plus 1 shared expert, a 768-dim expert latent space ("shortcut MoE"), squared-ReLU activations.
+- **Prediction and context:** multi-token prediction (MTP) 3 tokens ahead. 1M-token context with an FP8 KV cache and a 262k vocabulary.
+- **Vision:** 30-layer encoder (14 px patches, images up to 1540 px).
+- **Training:** 21T tokens with the Muon optimizer, pretrained jointly with NVIDIA (Megatron).
 
 ![Architecture](figures/05_architecture.png)
-![Paramètres actifs vs totaux](figures/06_params_actifs_totaux.png)
+![Active vs total parameters](figures/06_active_vs_total_params.png)
 
-## Contexte : Artificial Analysis Intelligence Index
+## Context: Artificial Analysis Intelligence Index
 
-Artificial Analysis n'a pas encore publié Mistral 5 Nano sur son site. Selon la carte du modèle, Mistral annonce un **Intelligence Index v5.0.2 de 35,7** en effort Max. Ce chiffre est auto-déclaré : Mistral indique que l'évaluation a été faite par AA. Il placerait Nano au-dessus de tous les modèles de sa gamme de prix, à l'exception de Claude Haiku 5.5 (37).
+Artificial Analysis has not yet published Mistral 5 Nano on its site. In the model card, Mistral reports an **Intelligence Index v5.0.2 of 35.7** at Max effort. The figure is self-reported, and Mistral says AA ran the evaluation. It would put Nano above every model in its price range except Claude Haiku 5.5 (37).
 
-**Ces chiffres ne sont pas comparables directement à nos mesures** : l'Index v5 repose sur des tâches agentiques privées (AA-Briefcase, FrontierCode, Terminal-Bench…), alors que notre suite utilise des benchmarks publics à réponse unique.
+**These numbers are not directly comparable to ours.** Index v5 is built from private agentic tasks (AA-Briefcase, FrontierCode, Terminal-Bench…), while our suite uses public single-answer benchmarks.
 
-![AA Index](figures/03_aa_index_contexte.png)
-![AA détail](figures/07_aa_detail_carte_mistral.png)
+![AA Index](figures/03_aa_index_context.png)
+![AA breakdown](figures/07_aa_breakdown_mistral_card.png)
 
-Données brutes : [`reference/aa_index.json`](reference/aa_index.json), avec la source de chaque valeur.
+Raw data, with the source of each value: [`reference/aa_index.json`](reference/aa_index.json).
 
-## Protocole
+## Protocol
 
-| Benchmark | Taille | Métrique | Source des données |
+| Benchmark | Size | Metric | Data source |
 |---|---|---|---|
-| AIME 2026 | 30 problèmes × 4 tirages | pass@1 moyen, réponse dans `\boxed{}` | [MathArena/aime_2026](https://huggingface.co/datasets/MathArena/aime_2026) |
-| GPQA Diamond | 198 questions | exactitude QCM, choix mélangés avec une graine fixe | [idavidrein/gpqa](https://github.com/idavidrein/gpqa) |
-| MMLU-Pro | 350 questions (25 par catégorie × 14, graine 1234) | exactitude QCM 10 choix | [TIGER-Lab/MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) |
-| IFEval | 541 prompts | prompt-level strict (lib officielle) | [google/IFEval](https://huggingface.co/datasets/google/IFEval) + [google-research](https://github.com/google-research/google-research/tree/master/instruction_following_eval) |
-| LiveCodeBench v6 | 175 problèmes (janv.–avr. 2025) | pass@1, tests publics et privés | [livecodebench/code_generation_lite](https://huggingface.co/datasets/livecodebench/code_generation_lite) |
+| AIME 2026 | 30 problems × 4 samples | mean pass@1, answer in `\boxed{}` | [MathArena/aime_2026](https://huggingface.co/datasets/MathArena/aime_2026) |
+| GPQA Diamond | 198 questions | MCQ accuracy, choices shuffled with a fixed seed | [idavidrein/gpqa](https://github.com/idavidrein/gpqa) |
+| MMLU-Pro | 350 questions (25 per category × 14, seed 1234) | 10-choice MCQ accuracy | [TIGER-Lab/MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) |
+| IFEval | 541 prompts | prompt-level strict (official library) | [google/IFEval](https://huggingface.co/datasets/google/IFEval) + [google-research](https://github.com/google-research/google-research/tree/master/instruction_following_eval) |
+| LiveCodeBench v6 | 175 problems (Jan–Apr 2025) | pass@1, public + private tests | [livecodebench/code_generation_lite](https://huggingface.co/datasets/livecodebench/code_generation_lite) |
 
-- **API** : OpenRouter, fournisseur unique (Mistral). Paramètre `reasoning.effort` à `low` / `high` / `max`. Le modèle n'accepte pas de température, que l'effort de raisonnement fixe lui-même : on garde donc les valeurs par défaut.
-- **Tokens de sortie max** : 131 072 (`high`, `max`) et 65 536 (`low`).
-- **Prompts QCM** : format Artificial Analysis (`Answer: X` sur la dernière ligne). L'extraction utilise la regex AA, avec repli sur `\boxed{}` et « answer is ».
-- **Code** : le code généré est exécuté dans un conteneur Docker sans réseau, en lecture seule (`python:3.12-slim`), avec 10 s par test.
-- **Erreurs** : les requêtes en échec (réseau, 5xx) sont rejouées jusqu'à obtenir une réponse. Aucune question n'est exclue du score.
-- **Débit** : médiane de `tokens de sortie / latence` sur les requêtes de plus de 500 tokens, mesurée **sous charge** (environ 32 requêtes en parallèle). Une mesure de latence isolée (TTFT, débit en flux) est prévue séparément.
+- **API:** OpenRouter, single provider (Mistral). `reasoning.effort` is set to `low`, `high` or `max`. The model does not accept a temperature, since the reasoning effort controls it, so defaults are used.
+- **Max output tokens:** 131,072 for `high` and `max`, 65,536 for `low`.
+- **MCQ prompts:** Artificial Analysis format (`Answer: X` on the last line). Answers are extracted with the AA regex, falling back to `\boxed{}` and "answer is".
+- **Code:** generated programs run in a read-only Docker container with no network (`python:3.12-slim`), with a 10 s limit per test.
+- **Throughput:** median of `output tokens / latency` over requests longer than 500 tokens, measured **under load** (about 32 parallel requests).
 
-## Limites à garder en tête
+## Caveats
 
-- **Contamination possible** : AIME 2026 (février 2026) et LiveCodeBench v6 (début 2025) sont antérieurs à la sortie du modèle. Des scores proches de 100 % sur ces benchmarks sont à lire avec prudence.
-- **MMLU-Pro** est un sous-échantillon de 350 questions, d'où des intervalles de confiance plus larges que sur l'ensemble complet.
-- **IFEval et MMLU-Pro** approchent de la saturation pour les modèles récents.
-- **Fournisseur** : un seul fournisseur, mesuré le jour de la sortie. Les performances peuvent évoluer.
+- **Possible contamination.** AIME 2026 (February 2026) and LiveCodeBench v6 (early 2025) predate the model, so scores near 100% should be read with care.
+- **MMLU-Pro** is a 350-question subsample, so its confidence intervals are wider than on the full set.
+- **IFEval and MMLU-Pro** are close to saturation for recent models.
+- **Single provider,** measured on launch day. Performance may change.
 
-## Reproduire
+## Reproduce
 
 ```bash
-# Clé OpenRouter dans ~/.config/openrouter.key ; Docker requis pour LiveCodeBench
-./pipeline.sh                 # nano-low nano-high nano-max
-DOCKER="sudo docker" ./pipeline.sh nano-max   # si l'utilisateur n'est pas dans le groupe docker
+# OpenRouter key in ~/.config/openrouter.key; Docker is required for LiveCodeBench
+./pipeline.sh                                  # nano-low nano-high nano-max
+DOCKER="sudo docker" ./pipeline.sh nano-max    # if your user is not in the docker group
 ```
 
-Résultats bruts par requête dans `results/<profil>/<bench>.jsonl` (réponse, raisonnement, tokens, coût, latence). Les réponses GPQA ne sont pas publiées, conformément à la demande des auteurs du benchmark.
+Per-request raw results are in `results/<profile>/<bench>.jsonl` (answer, reasoning, tokens, cost, latency). GPQA responses are not published, as the benchmark authors request.
