@@ -1,0 +1,15 @@
+agent:
+  step_limit: 100
+  cost_limit: 0
+environment:
+  executable: /home/erwan/bench/mistral5-nano/bin/docker-sudo
+  pull_timeout: 1800
+model:
+  model_name: openrouter/qwen/qwen3.8-27b
+  cost_tracking: ignore_errors
+  model_kwargs:
+    drop_params: true
+    parallel_tool_calls: true
+    num_retries: 20
+    timeout: 900
+    extra_body: {reasoning: {effort: xhigh}, usage: {include: true}}

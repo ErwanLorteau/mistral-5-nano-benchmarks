@@ -1,4 +1,4 @@
-"""Exécuté DANS le conteneur (sans réseau). Lit /work/jobs.jsonl, écrit /work/out.jsonl."""
+"""Runs INSIDE the container (no network). Reads /work/jobs.jsonl, writes /work/out.jsonl."""
 import json, subprocess, sys, os, tempfile, multiprocessing as mp
 
 TIMEOUT = 10

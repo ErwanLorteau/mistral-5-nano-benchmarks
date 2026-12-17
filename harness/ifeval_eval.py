@@ -1,4 +1,4 @@
-"""Score IFEval avec la lib officielle google-research. Usage : ifeval_eval.py PROFILE"""
+"""Scores IFEval with the official google-research library. Usage: ifeval_eval.py PROFILE"""
 import sys, os, json
 sys.path.insert(0, "data/gr")
 from instruction_following_eval import evaluation_lib as ev

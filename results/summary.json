@@ -17,18 +17,18 @@
     "score": 0.975
    },
    "gpqa": {
-    "n": 196,
+    "n": 198,
     "errors": 0,
-    "cost_usd": 0.171977955,
-    "mean_out_tokens": 5843.9540816326535,
-    "median_latency_s": 9.195,
-    "truncated": 0,
+    "cost_usd": 0.191649255,
+    "mean_out_tokens": 7070.732323232323,
+    "median_latency_s": 9.355,
+    "truncated": 1,
     "ci95": [
-     0.8715200667126564,
-     0.9491298880515169
+     0.8608872401641107,
+     0.9417223309054804
     ],
-    "no_answer": 1,
-    "score": 0.9183673469387755
+    "no_answer": 3,
+    "score": 0.9090909090909091
    },
    "mmlupro": {
     "n": 350,
@@ -70,41 +70,41 @@
     "score": 0.9279112754158965
    },
    "lcb": {
-    "n": 169,
+    "n": 175,
     "errors": 0,
-    "cost_usd": 0.31016328,
-    "mean_out_tokens": 12033.082840236686,
-    "median_latency_s": 17.29,
-    "truncated": 0,
+    "cost_usd": 0.40333644,
+    "mean_out_tokens": 15160.565714285714,
+    "median_latency_s": 18.49,
+    "truncated": 2,
     "detail": {
      "easy": {
       "pass@1": 1.0,
       "n": 43
      },
      "all": {
-      "pass@1": 0.9349112426035503,
-      "n": 169
+      "pass@1": 0.92,
+      "n": 175
      },
      "medium": {
       "pass@1": 0.9807692307692307,
       "n": 52
      },
      "hard": {
-      "pass@1": 0.8648648648648649,
-      "n": 74
+      "pass@1": 0.8375,
+      "n": 80
      }
     },
     "ci95": [
-     0.8872192205932036,
-     0.9632704763316108
+     0.8702062223627788,
+     0.9517501904628726
     ],
-    "score": 0.9349112426035503
+    "score": 0.92
    }
   },
-  "throughput_tok_s_median": 318.2970629141782,
-  "total_cost_usd": 0.881766885,
-  "total_requests": 1376,
-  "mean_score": 0.919809401563073
+  "throughput_tok_s_median": 320.98039800698155,
+  "total_cost_usd": 0.994611345,
+  "total_requests": 1384,
+  "mean_score": 0.9149718654727896
  },
  "nano-low": {
   "label": "Mistral 5 Nano (low)",
@@ -231,18 +231,18 @@
     "score": 1.0
    },
    "gpqa": {
-    "n": 195,
+    "n": 198,
     "errors": 0,
-    "cost_usd": 0.422113755,
-    "mean_out_tokens": 14339.015384615384,
-    "median_latency_s": 21.18,
-    "truncated": 0,
+    "cost_usd": 0.4609122,
+    "mean_out_tokens": 15942.111111111111,
+    "median_latency_s": 21.560000000000002,
+    "truncated": 1,
     "ci95": [
-     0.8892932276193855,
-     0.9606295249635752
+     0.872776956936445,
+     0.9496501344064696
     ],
-    "no_answer": 0,
-    "score": 0.9333333333333333
+    "no_answer": 2,
+    "score": 0.9191919191919192
    },
    "mmlupro": {
     "n": 350,
@@ -284,40 +284,40 @@
     "score": 0.9482439926062847
    },
    "lcb": {
-    "n": 164,
+    "n": 175,
     "errors": 0,
-    "cost_usd": 0.547254405,
-    "mean_out_tokens": 22047.73780487805,
-    "median_latency_s": 37.3,
-    "truncated": 0,
+    "cost_usd": 0.73320657,
+    "mean_out_tokens": 27728.4,
+    "median_latency_s": 40.93,
+    "truncated": 6,
     "detail": {
      "easy": {
       "pass@1": 1.0,
       "n": 43
      },
      "all": {
-      "pass@1": 0.9451219512195121,
-      "n": 164
+      "pass@1": 0.9142857142857143,
+      "n": 175
      },
      "medium": {
       "pass@1": 0.9615384615384616,
       "n": 52
      },
      "hard": {
-      "pass@1": 0.8985507246376812,
-      "n": 69
+      "pass@1": 0.8375,
+      "n": 80
      }
     },
     "ci95": [
-     0.8990043941380728,
-     0.9708633859593523
+     0.8634038150418774,
+     0.9473695173371665
     ],
-    "score": 0.9451219512195121
+    "score": 0.9142857142857143
    }
   },
-  "throughput_tok_s_median": 355.8554644099627,
-  "total_cost_usd": 1.70982891,
-  "total_requests": 1370,
-  "mean_score": 0.9401969982889689
+  "throughput_tok_s_median": 356.65223105244104,
+  "total_cost_usd": 1.93457952,
+  "total_requests": 1384,
+  "mean_score": 0.9312014680739265
  }
 }

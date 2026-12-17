@@ -2,5 +2,7 @@
 __pycache__/
 data/
 logs/
-# GPQA : les auteurs demandent de ne pas publier les questions en clair (les réponses les citent)
+# GPQA: the authors ask that questions not be published in plain text (responses quote them)
 results/*/gpqa.jsonl
+.venv-agent/
+agentic/runs/

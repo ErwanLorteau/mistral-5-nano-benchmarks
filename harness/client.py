@@ -1,4 +1,4 @@
-"""Client OpenRouter asynchrone : retries, mesure du temps, coût, garde-fou budgétaire."""
+"""Async OpenRouter client: retries, timing, cost tracking, budget guard."""
 import asyncio, json, os, time, random
 import httpx
 
@@ -8,7 +8,7 @@ HEADERS = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json",
            "X-Title": "local-benchmark"}
 BUDGET_CAP_USD = float(os.environ.get("BUDGET_CAP_USD", "18"))
 
-# Profils de modèles : (id OpenRouter, paramètres de raisonnement, max_tokens)
+# Model profiles: (OpenRouter id, reasoning params, max_tokens)
 MODELS = {
     "nano-max":   ("mistralai/mistral-5-nano", {"effort": "max"}, 131072),
     "nano-high":  ("mistralai/mistral-5-nano", {"effort": "high"}, 131072),
@@ -86,7 +86,7 @@ async def chat(client, profile, messages, temperature=None, extra=None, tries=30
 
 async def run_items(profile, bench, items, build_messages, score, concurrency=24,
                     extra=None, temperature=None):
-    """items: liste de dicts avec 'uid'. Reprend là où on s'est arrêté (jsonl)."""
+    """items: list of dicts with 'uid'. Resumes from the existing jsonl."""
     out_dir = f"results/{profile}"
     os.makedirs(out_dir, exist_ok=True)
     path = f"{out_dir}/{bench}.jsonl"
@@ -96,11 +96,11 @@ async def run_items(profile, bench, items, build_messages, score, concurrency=24
             rec = json.loads(line)
             if "error" not in rec:
                 done.add(rec["uid"])
-        # réécrit sans les erreurs pour pouvoir les retenter
+        # rewrite without errored records so they get retried
         keep = [l for l in open(path) if "error" not in json.loads(l)]
         open(path, "w").writelines(keep)
     todo = [it for it in items if it["uid"] not in done]
-    print(f"[{profile}/{bench}] {len(done)} déjà faits, {len(todo)} à faire", flush=True)
+    print(f"[{profile}/{bench}] {len(done)} done, {len(todo)} to do", flush=True)
     if not todo:
         return path
     sem = asyncio.Semaphore(concurrency)
@@ -109,7 +109,7 @@ async def run_items(profile, bench, items, build_messages, score, concurrency=24
     async with httpx.AsyncClient(http2=False) as client:
         start_spend = await key_spend(client)
         if start_spend >= BUDGET_CAP_USD:
-            raise BudgetExceeded(f"dépense {start_spend:.2f} >= plafond {BUDGET_CAP_USD}")
+            raise BudgetExceeded(f"spend {start_spend:.2f} >= cap {BUDGET_CAP_USD}")
 
         async def one(it):
             if stats["stop"]:
@@ -128,11 +128,11 @@ async def run_items(profile, bench, items, build_messages, score, concurrency=24
                     stats["cost"] += res.get("cost") or 0
                     if stats["n"] % 20 == 0:
                         print(f"  [{profile}/{bench}] {stats['n']}/{len(todo)} "
-                              f"coût lot {stats['cost']:.3f}$", flush=True)
+                              f"batch cost ${stats['cost']:.3f}", flush=True)
                         if start_spend + stats["cost"] >= BUDGET_CAP_USD:
-                            print("!! plafond budgétaire atteint, arrêt", flush=True)
+                            print("!! budget cap reached, stopping", flush=True)
                             stats["stop"] = True
 
         await asyncio.gather(*(one(it) for it in todo))
-    print(f"[{profile}/{bench}] terminé, coût {stats['cost']:.3f}$", flush=True)
+    print(f"[{profile}/{bench}] finished, cost ${stats['cost']:.3f}", flush=True)
     return path

@@ -1,4 +1,4 @@
-"""Évalue le code LCB d'un profil dans un conteneur Docker isolé. Usage : lcb_eval.py PROFILE"""
+"""Runs a profile's LiveCodeBench code in an isolated Docker container. Usage: lcb_eval.py PROFILE"""
 import sys, os, json, subprocess, tempfile, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from tasks import load_lcb

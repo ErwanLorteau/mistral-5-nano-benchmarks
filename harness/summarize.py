@@ -1,4 +1,4 @@
-"""Agrège tous les résultats -> results/summary.json + results/summary.md"""
+"""Aggregates all results -> results/summary.json + results/summary.md"""
 import json, os, glob, math, statistics as st
 
 BENCH_LABEL = {"aime2026": "AIME 2026", "gpqa": "GPQA Diamond", "mmlupro": "MMLU-Pro (350)",
@@ -55,7 +55,7 @@ for prof_dir in sorted(glob.glob("results/*/")):
             b["ci95"] = wilson(round(score * s["all"]["n"]), s["all"]["n"])
         b["score"] = score
         S["benches"][bench] = b
-    # débit : tokens de sortie / latence, requêtes > 500 tokens pour limiter le biais TTFT
+    # throughput: output tokens / latency, requests > 500 tokens to limit TTFT bias
     tps = [r["completion_tokens"] / r["latency_s"] for r in all_recs
            if (r.get("completion_tokens") or 0) > 500 and r["latency_s"] > 0]
     S["throughput_tok_s_median"] = st.median(tps) if tps else None
@@ -66,7 +66,7 @@ for prof_dir in sorted(glob.glob("results/*/")):
 
 json.dump(summary, open("results/summary.json", "w"), indent=1)
 
-# tableau markdown
+# markdown table
 profs = [p for p in ORDER if p in summary] + [p for p in summary if p not in ORDER]
 L = ["| Benchmark | " + " | ".join(summary[p]["label"] for p in profs) + " |",
      "|---|" + "---:|" * len(profs)]
@@ -80,17 +80,17 @@ for bench, lab in BENCH_LABEL.items():
             lo, hi = b["ci95"]
             row.append(f"**{b['score']*100:.1f}** <sub>±{(hi-lo)*50:.1f}</sub>")
     L.append("| " + " | ".join(row) + " |")
-L.append("| Moyenne (5 benchs) | " + " | ".join(
+L.append("| Mean (5 benchmarks) | " + " | ".join(
     f"{summary[p]['mean_score']*100:.1f}" if summary[p]["mean_score"] else "—" for p in profs) + " |")
-L.append("| Coût total (USD) | " + " | ".join(f"{summary[p]['total_cost_usd']:.2f}" for p in profs) + " |")
-L.append("| Débit médian (tok/s) | " + " | ".join(
+L.append("| Total cost (USD) | " + " | ".join(f"{summary[p]['total_cost_usd']:.2f}" for p in profs) + " |")
+L.append("| Median throughput (tok/s) | " + " | ".join(
     f"{summary[p]['throughput_tok_s_median']:.0f}" if summary[p]["throughput_tok_s_median"] else "—" for p in profs) + " |")
-L.append("| Tokens de sortie moyens / requête | " + " | ".join(
-    f"{st.mean([b['mean_out_tokens'] for b in summary[p]['benches'].values()]):,.0f}".replace(",", " ") for p in profs) + " |")
+L.append("| Mean output tokens / request | " + " | ".join(
+    f"{st.mean([b['mean_out_tokens'] for b in summary[p]['benches'].values()]):,.0f}" for p in profs) + " |")
 open("results/summary.md", "w").write("\n".join(L) + "\n")
 print("\n".join(L))
 
-# injecte le tableau dans le README
+# inject the table into the README
 import re
 if os.path.exists("README.md"):
     r = open("README.md").read()

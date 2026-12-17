@@ -1,4 +1,4 @@
-"""Usage : python harness/run.py PROFILE BENCH [--limit N] [--repeats R] [--subset N] [--conc C]"""
+"""Usage: python harness/run.py PROFILE BENCH [--limit N] [--repeats R] [--subset N] [--conc C]"""
 import argparse, asyncio, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from client import run_items

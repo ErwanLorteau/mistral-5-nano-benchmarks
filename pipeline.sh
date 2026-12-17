@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Usage : ./pipeline.sh [profils...]   (défaut : nano-low nano-high nano-max)
-# Prérequis : clé OpenRouter dans ~/.config/openrouter.key, Docker (sandbox LiveCodeBench).
+# Usage: ./pipeline.sh [profiles...]   (default: nano-low nano-high nano-max)
+# Requirements: OpenRouter key in ~/.config/openrouter.key, Docker (LiveCodeBench sandbox).
 set -euo pipefail
 cd "$(dirname "$0")"
 PROFILES=${*:-"nano-low nano-high nano-max"}

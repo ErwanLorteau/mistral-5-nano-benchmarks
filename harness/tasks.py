@@ -1,4 +1,4 @@
-"""Chargement des benchmarks, prompts et scoring."""
+"""Benchmark loading, prompts and scoring."""
 import json, re, random, base64, zlib, pickle
 import pandas as pd
 
@@ -36,7 +36,7 @@ def aime_msgs(it):
 
 
 def extract_boxed(text):
-    # dernier \boxed{...} avec gestion des accolades imbriquées
+    # last \boxed{...}, handling nested braces
     i = (text or "").rfind("\\boxed")
     if i < 0:
         return None
@@ -71,7 +71,7 @@ def load_gpqa():
     for i, r in df.iterrows():
         opts = [r["Correct Answer"], r["Incorrect Answer 1"], r["Incorrect Answer 2"], r["Incorrect Answer 3"]]
         opts = [str(o).strip() for o in opts]
-        rng = random.Random(f"gpqa-{i}")  # mélange déterministe, identique pour tous les modèles
+        rng = random.Random(f"gpqa-{i}")  # deterministic shuffle, identical for all models
         perm = list(range(4)); rng.shuffle(perm)
         shuffled = [opts[p] for p in perm]
         gold = "ABCD"[perm.index(0)]
@@ -91,7 +91,7 @@ def mc_score(it, res):
     return {"pred": p, "gold": it["answer"], "correct": p == it["answer"]}
 
 
-# ---------------- MMLU-Pro (sous-échantillon stratifié) ----------------
+# ---------------- MMLU-Pro (stratified subsample) ----------------
 def load_mmlupro(per_cat=25):
     df = pd.read_parquet("data/mmlupro.parquet")
     items = []
@@ -113,7 +113,7 @@ def ifeval_msgs(it):
 
 
 def ifeval_score(it, res):
-    return {}  # scoré a posteriori avec la lib officielle google-research
+    return {}  # scored afterwards with the official google-research library
 
 
 # ---------------- LiveCodeBench v6 ----------------
@@ -173,7 +173,7 @@ def extract_code(text):
 
 
 def lcb_score(it, res):
-    return {"code": extract_code(res["content"])}  # exécuté a posteriori dans un conteneur isolé
+    return {"code": extract_code(res["content"])}  # executed afterwards in an isolated container
 
 
 BENCHES = {
