@@ -1,0 +1,515 @@
+{
+  "collected": "2026-12-17",
+  "entries": [
+    {
+      "model": "Ministral 3 14B",
+      "variant": "Ministral-3-14B-Reasoning-2512",
+      "benchmark": "AIME 2025",
+      "score": 85.0,
+      "source": "Mistral AI model card (HF)",
+      "url": "https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512",
+      "self_reported": true,
+      "note": "Table 'Reasoning', reported as 0.850; protocol not specified"
+    },
+    {
+      "model": "Ministral 3 14B",
+      "variant": "Ministral-3-14B-Reasoning-2512",
+      "benchmark": "GPQA Diamond",
+      "score": 71.2,
+      "source": "Mistral AI model card (HF)",
+      "url": "https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512",
+      "self_reported": true,
+      "note": "Reported as 0.712"
+    },
+    {
+      "model": "Ministral 3 14B",
+      "variant": "Ministral-3-14B-Reasoning-2512",
+      "benchmark": "LiveCodeBench (version unspecified)",
+      "score": 64.6,
+      "source": "Mistral AI model card (HF)",
+      "url": "https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512",
+      "self_reported": true,
+      "note": "Reported as 0.646; LCB version/date window not stated, not necessarily v6 2025-01..04"
+    },
+    {
+      "model": "Mistral Small 4 (2603)",
+      "variant": "reasoning mode",
+      "benchmark": "AIME 2025",
+      "score": 84,
+      "source": "Mistral AI model card (HF), chart images/aime.png",
+      "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+      "self_reported": true,
+      "note": "Read from bar chart label (integer); instruct mode = 36"
+    },
+    {
+      "model": "Mistral Small 4 (2603)",
+      "variant": "reasoning mode",
+      "benchmark": "LiveCodeBench (version unspecified)",
+      "score": 64,
+      "source": "Mistral AI model card (HF), chart images/livecode.png",
+      "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+      "self_reported": true,
+      "note": "Read from bar chart label (integer); instruct mode = 32; LCB version not stated"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "variant": "max reasoning",
+      "benchmark": "AIME 2025",
+      "score": 86.3,
+      "source": "Mistral AI model card (HF), chart images/image1.png",
+      "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+      "self_reported": true,
+      "note": "AIME25 avg@16; footnote: all evaluations run with maximum reasoning settings"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "variant": "thinking (default)",
+      "benchmark": "GPQA Diamond",
+      "score": 91.7,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "self_reported": true,
+      "note": "Language benchmark table"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "variant": "thinking (default)",
+      "benchmark": "LiveCodeBench v6",
+      "score": 91.9,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "self_reported": true,
+      "note": "Date window of v6 subset not stated"
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "variant": "thinking (default)",
+      "benchmark": "GPQA Diamond",
+      "score": 89.2,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "self_reported": true,
+      "note": "Same value also shown in Qwen3.8-Flash-Next card"
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "variant": "thinking (default)",
+      "benchmark": "LiveCodeBench v6",
+      "score": 90.3,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "self_reported": true,
+      "note": "Date window not stated"
+    },
+    {
+      "model": "Qwen4 35B A3B",
+      "variant": "not stated",
+      "benchmark": "GPQA Diamond",
+      "score": 86.9,
+      "source": "Qwen model card (HF), chart score.png",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "self_reported": true,
+      "note": "Chart labelled 'GPQA' (Graduate-Level Reasoning), Diamond subset assumed by label only; effort not stated"
+    },
+    {
+      "model": "Qwen3.6 27B",
+      "variant": "thinking (default)",
+      "benchmark": "MMLU-Pro",
+      "score": 86.2,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "self_reported": true,
+      "note": ""
+    },
+    {
+      "model": "Qwen3.6 27B",
+      "variant": "thinking (default)",
+      "benchmark": "GPQA Diamond",
+      "score": 87.8,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "self_reported": true,
+      "note": ""
+    },
+    {
+      "model": "Qwen3.6 27B",
+      "variant": "thinking (default)",
+      "benchmark": "LiveCodeBench v6",
+      "score": 83.9,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "self_reported": true,
+      "note": "Date window not stated"
+    },
+    {
+      "model": "Qwen3.6 27B",
+      "variant": "thinking (default)",
+      "benchmark": "AIME 2026",
+      "score": 94.1,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "self_reported": true,
+      "note": "Full AIME 2026 I & II"
+    },
+    {
+      "model": "Qwen3.6 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "MMLU-Pro",
+      "score": 85.2,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "self_reported": true,
+      "note": ""
+    },
+    {
+      "model": "Qwen3.6 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "GPQA Diamond",
+      "score": 86.0,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "self_reported": true,
+      "note": "Row labelled 'GPQA' in this card; Qwen3.6-27B card labels same value 'GPQA Diamond'"
+    },
+    {
+      "model": "Qwen3.6 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "LiveCodeBench v6",
+      "score": 80.4,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "self_reported": true,
+      "note": "Date window not stated"
+    },
+    {
+      "model": "Qwen3.6 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "AIME 2026",
+      "score": 92.7,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "self_reported": true,
+      "note": "Full AIME 2026 I & II"
+    },
+    {
+      "model": "Qwen3.5 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "AIME 2026",
+      "score": 91.0,
+      "source": "Qwen3.6-35B-A3B model card (HF), comparison column",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "self_reported": true,
+      "note": "Reported by Qwen as baseline in the Qwen3.6 card; full AIME 2026 I & II"
+    },
+    {
+      "model": "Qwen3.5 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "MMLU-Pro",
+      "score": 85.3,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "self_reported": true,
+      "note": ""
+    },
+    {
+      "model": "Qwen3.5 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "IFEval",
+      "score": 91.9,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "self_reported": true,
+      "note": "Metric variant (prompt/instruction, strict/loose) not stated"
+    },
+    {
+      "model": "Qwen3.5 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "GPQA Diamond",
+      "score": 84.2,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "self_reported": true,
+      "note": ""
+    },
+    {
+      "model": "Qwen3.5 35B A3B",
+      "variant": "thinking (default)",
+      "benchmark": "LiveCodeBench v6",
+      "score": 74.6,
+      "source": "Qwen model card (HF)",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "self_reported": true,
+      "note": "Date window not stated"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "variant": "original release (2026-09), reasoning_effort=100 (max)",
+      "benchmark": "GPQA Diamond",
+      "score": 90.9,
+      "source": "DeepSeek model card (HF)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "self_reported": true,
+      "note": "Pass@1, temperature=1.0, top_p=0.95"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "variant": "Base model (pretrained, not instruct)",
+      "benchmark": "MMLU-Pro",
+      "score": 74.1,
+      "source": "DeepSeek model card (HF)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "self_reported": true,
+      "note": "5-shot EM on BASE model; not comparable to instruct/reasoning evals"
+    },
+    {
+      "model": "Qwen3.5 35B A3B",
+      "variant": "default (vLLM, Qwen/Qwen3.5-35B-A3B)",
+      "benchmark": "AIME 2026",
+      "score": 93.33,
+      "source": "MathArena",
+      "url": "https://matharena.ai/?comp=aime--aime_2026",
+      "self_reported": false,
+      "note": "4 runs per problem, averaged; flagged by MathArena: model released after competition (contamination warning). Data: https://matharena.ai/competition_tables/aime--aime_2026"
+    },
+    {
+      "model": "Qwen4 35B A3B",
+      "variant": "xhigh",
+      "benchmark": "GPQA Diamond",
+      "score": 88.01,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "variant": "xhigh",
+      "benchmark": "GPQA Diamond",
+      "score": 89.2,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Mistral Large 4",
+      "variant": "mistral-large-4-0-oss (open weights), high",
+      "benchmark": "GPQA Diamond",
+      "score": 90.15,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Mistral Large 4",
+      "variant": "mistral-large-4-0 (API), high",
+      "benchmark": "GPQA Diamond",
+      "score": 88.07,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "variant": "1017, max",
+      "benchmark": "GPQA Diamond",
+      "score": 93.18,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "variant": "original (0909), max",
+      "benchmark": "GPQA Diamond",
+      "score": 89.84,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "variant": "max",
+      "benchmark": "GPQA Diamond",
+      "score": 89.65,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "variant": "max",
+      "benchmark": "GPQA Diamond",
+      "score": 90.47,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "variant": "max",
+      "benchmark": "GPQA Diamond",
+      "score": 90.15,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Qwen3.5 35B A3B",
+      "variant": "default (thinking)",
+      "benchmark": "GPQA Diamond",
+      "score": 83.46,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Qwen3.6 27B",
+      "variant": "default (thinking)",
+      "benchmark": "GPQA Diamond",
+      "score": 85.86,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Qwen3.6 35B A3B",
+      "variant": "default (thinking)",
+      "benchmark": "GPQA Diamond",
+      "score": 83.84,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "variant": "high",
+      "benchmark": "GPQA Diamond",
+      "score": 83.33,
+      "source": "Epoch AI Benchmarking Hub",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "self_reported": false,
+      "note": "Third-party run; mean_score from https://epoch.ai/data/benchmark_data.zip (gpqa_diamond.csv), downloaded 2026-12-17"
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "variant": "reasoning_effort=xhigh, temp 1",
+      "benchmark": "GPQA Diamond",
+      "score": 88.89,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/gpqa",
+      "self_reported": false,
+      "note": "Average of zero-shot CoT and 5-shot CoT, 198 Diamond questions"
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "variant": "reasoning_effort=xhigh, temp 1",
+      "benchmark": "MMLU-Pro",
+      "score": 84.34,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/mmlu_pro",
+      "self_reported": false,
+      "note": ""
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "variant": "reasoning_effort=xhigh, temp 1",
+      "benchmark": "LiveCodeBench (Vals subset)",
+      "score": 84.0,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/lcb",
+      "self_reported": false,
+      "note": "Vals' own LCB problem set (easy/medium/hard average), NOT the v6 2025-01..04 window; not directly comparable"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "variant": "reasoning_effort=max, temp 1",
+      "benchmark": "GPQA Diamond",
+      "score": 86.36,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/gpqa",
+      "self_reported": false,
+      "note": "Average of zero-shot CoT and 5-shot CoT, 198 Diamond questions"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "variant": "reasoning_effort=max, temp 1",
+      "benchmark": "MMLU-Pro",
+      "score": 86.06,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/mmlu_pro",
+      "self_reported": false,
+      "note": ""
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "variant": "reasoning_effort=max, temp 1",
+      "benchmark": "LiveCodeBench (Vals subset)",
+      "score": 80.51,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/lcb",
+      "self_reported": false,
+      "note": "Vals' own LCB problem set (easy/medium/hard average), NOT the v6 2025-01..04 window; not directly comparable"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "variant": "reasoning_effort=high, temp 1",
+      "benchmark": "GPQA Diamond",
+      "score": 83.84,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/gpqa",
+      "self_reported": false,
+      "note": "Average of zero-shot CoT and 5-shot CoT, 198 Diamond questions"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "variant": "reasoning_effort=high, temp 1",
+      "benchmark": "MMLU-Pro",
+      "score": 85.84,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/mmlu_pro",
+      "self_reported": false,
+      "note": ""
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "variant": "reasoning_effort=high, temp 1",
+      "benchmark": "LiveCodeBench (Vals subset)",
+      "score": 79.01,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/lcb",
+      "self_reported": false,
+      "note": "Vals' own LCB problem set (easy/medium/hard average), NOT the v6 2025-01..04 window; not directly comparable"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "variant": "reasoning_effort=high, temp 0.7",
+      "benchmark": "GPQA Diamond",
+      "score": 34.85,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/gpqa",
+      "self_reported": false,
+      "note": "Anomalously low (rank 134/139); likely run/parsing issue, treat with caution"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "variant": "reasoning_effort=high, temp 0.7",
+      "benchmark": "MMLU-Pro",
+      "score": 75.33,
+      "source": "Vals.ai (archived benchmark)",
+      "url": "https://www.vals.ai/benchmarks/mmlu_pro",
+      "self_reported": false,
+      "note": ""
+    }
+  ]
+}

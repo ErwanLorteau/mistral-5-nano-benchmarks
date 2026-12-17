@@ -2,7 +2,7 @@
 
 > ⚠️ **Résultats provisoires** (17 déc. 2026) : quelques requêtes `high`/`max` (LiveCodeBench, GPQA) sont encore en cours. Le tableau sera mis à jour.
 
-Évaluation indépendante de **Mistral 5 Nano** (`mistralai/mistral-5-nano`, sorti le 17 décembre 2026) via OpenRouter, sur une suite de benchmarks publics et reproductibles, aux trois niveaux d'effort de raisonnement (`low`, `high`, `max`).
+Évaluation indépendante de **Mistral 5 Nano** (`mistralai/mistral-5-nano`, poids ouverts, sorti le 17 décembre 2026) via OpenRouter, sur une suite de benchmarks publics et reproductibles, aux trois niveaux d'effort de raisonnement (`low`, `high`, `max`).
 
 ![Résumé](figures/00_hero.png)
 
@@ -26,14 +26,37 @@ Les valeurs `±` sont les demi-largeurs de l'intervalle de confiance à 95 % (Wi
 
 ![Scores par effort](figures/01_scores_par_effort.png)
 ![Coût vs score](figures/02_cout_vs_score.png)
+
+## Face à sa catégorie : GPQA Diamond
+
+GPQA Diamond est le seul benchmark de notre suite pour lequel il existe des mesures **tierces** récentes sur les concurrents (Epoch AI, Artificial Analysis). En effort `max`, Nano obtient le meilleur score du panel, à égalité statistique avec DeepSeek V4.1 Flash et Qwen3.8-Flash-Next.
+
 ![GPQA comparaison](figures/04_gpqa_comparaison.png)
+
+Toutes les valeurs collectées, y compris celles annoncées par les labos, se trouvent dans [`reference/published_scores.json`](reference/published_scores.json), avec l'URL de chaque chiffre.
+
+## Architecture
+
+Les poids sont publiés sur Hugging Face sous le nom [`mistralai/NemoChonk-Nano-95B-A7B-Preview`](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview), sous la licence « Mistral 5 Ecosystem Open-Weight License » (MIT modifiée). La figure ci-dessous est construite à partir de son `params.json`, copié dans [`reference/nano_params.json`](reference/nano_params.json).
+
+- **Taille** : 95,2B paramètres au total, dont 6,7B actifs par token. Le modèle tient sur un seul H100 ou H200 (experts en MXFP4, reste en FP8).
+- **Couches** : 72 sous-couches hybrides, soit 32 couches GDP (attention linéaire Gated DeltaProduct), 8 couches d'attention complète clairsemée (DSA top-2048, MQA à 1 tête KV, sans RoPE), 28 couches MoE et 4 MLP denses.
+- **MoE** : 512 experts routés (top-10) plus 1 expert partagé, avec un espace latent d'experts de dimension 768 (« shortcut MoE ») et une activation squared ReLU.
+- **Prédiction** : multi-token (MTP), 3 tokens d'avance. Contexte de 1M tokens, cache KV en FP8, vocabulaire de 262k tokens.
+- **Vision** : encodeur de 30 couches (patchs de 14 px, images jusqu'à 1540 px).
+- **Entraînement** : 21T tokens, optimiseur Muon, pré-entraînement conjoint avec NVIDIA (Megatron).
+
 ![Architecture](figures/05_architecture.png)
+![Paramètres actifs vs totaux](figures/06_params_actifs_totaux.png)
 
 ## Contexte : Artificial Analysis Intelligence Index
 
-Mistral 5 Nano n'est pas encore évalué par Artificial Analysis. Pour situer le modèle, voici les scores publiés pour les modèles de sa catégorie de prix et pour la gamme Mistral. **Ces chiffres ne sont pas comparables directement à nos mesures** : l'Index v5 repose sur des tâches agentiques privées (AA-Briefcase, FrontierCode, Terminal-Bench…), alors que notre suite utilise des benchmarks publics à réponse unique.
+Artificial Analysis n'a pas encore publié Mistral 5 Nano sur son site. Selon la carte du modèle, Mistral annonce un **Intelligence Index v5.0.2 de 35,7** en effort Max. Ce chiffre est auto-déclaré : Mistral indique que l'évaluation a été faite par AA. Il placerait Nano au-dessus de tous les modèles de sa gamme de prix, à l'exception de Claude Haiku 5.5 (37).
+
+**Ces chiffres ne sont pas comparables directement à nos mesures** : l'Index v5 repose sur des tâches agentiques privées (AA-Briefcase, FrontierCode, Terminal-Bench…), alors que notre suite utilise des benchmarks publics à réponse unique.
 
 ![AA Index](figures/03_aa_index_contexte.png)
+![AA détail](figures/07_aa_detail_carte_mistral.png)
 
 Données brutes : [`reference/aa_index.json`](reference/aa_index.json), avec la source de chaque valeur.
 
