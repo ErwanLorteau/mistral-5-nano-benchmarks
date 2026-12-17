@@ -1,0 +1,18 @@
+{
+ "_source": "artificialanalysis.ai, pages modèles, relevé le 2026-12-17. Intelligence Index v5.0.2. Valeurs recopiées telles qu'affichées.",
+ "models": {
+  "Mistral Large 4 (High)":        {"index": 26, "price_in": 0.70, "price_out": 2.10, "tok_s": 99,  "ttft_s": 35.58, "cost_per_task": 2.06, "params": "1.1T / 52B", "hle_diamond": 17.3, "terminal_bench_4_1": 24.7, "frontiercode": 15.0, "omniscience_acc": 26.00, "critpt_hard": 27.0, "url": "https://artificialanalysis.ai/models/mistral-large-4"},
+  "Mistral Medium 3.5":            {"index": 5,  "price_in": 1.50, "price_out": 7.50, "tok_s": 135, "ttft_s": 26.80, "cost_per_task": 1.04, "params": "128B", "hle_diamond": 4.7, "terminal_bench_4_1": 0.0, "frontiercode": 1.8, "omniscience_acc": 23.03, "critpt_hard": 0.5, "gpqa": 74.8, "ifbench": 68.8, "url": "https://artificialanalysis.ai/models/mistral-medium-3-5"},
+  "Mistral Small 4 (Reasoning)":   {"index": 4,  "price_in": 0.15, "price_out": 0.60, "tok_s": 148, "ttft_s": 9.75, "cost_per_task": 0.0399, "params": "119B / 6.5B", "hle_diamond": 4.4, "gpqa": 76.9, "ifbench": 48.2, "url": "https://artificialanalysis.ai/models/mistral-small-4"},
+  "Ministral 3 14B":               {"index": null, "gpqa": 57.2, "aime2025": 30.0, "livecodebench": 35.1, "ifbench": 32.0, "url": "https://artificialanalysis.ai/models/ministral-3-14b"},
+  "Qwen4 35B A3B (Xhigh)":         {"index": 25, "price_in": 0.06, "price_out": 0.36, "tok_s": 107, "ttft_s": 49.35, "cost_per_task": 0.55, "params": "35B / 3B", "hle_diamond": 11.1, "terminal_bench_4_1": 21.2, "frontiercode": 16.1, "omniscience_acc": 18.93, "critpt_hard": 13.5, "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"},
+  "Qwen3.8-Flash-Next":            {"index": 28, "price_in": 0.15, "price_out": 0.47, "tok_s": 92,  "ttft_s": 67.87, "cost_per_task": 0.57, "params": "176B / 6B", "hle_diamond": 16.3, "terminal_bench_4_1": 24.2, "frontiercode": 27.1, "omniscience_acc": 23.53, "critpt_hard": 24.5, "gpqa": 92.3, "url": "https://artificialanalysis.ai/models/qwen3-8-flash-next"},
+  "Claude Haiku 5.5 (Max)":        {"index": 37, "price_in": 0.10, "price_out": 0.50, "tok_s": 261, "ttft_s": 204.90, "cost_per_task": 1.87, "hle_diamond": 29.6, "terminal_bench_4_1": 33.3, "frontiercode": 34.9, "url": "https://artificialanalysis.ai/models/claude-haiku-5-5"},
+  "GPT-6 Luna (Max)":              {"index": 28, "price_in": 0.10, "price_out": 0.50, "tok_s": 147, "ttft_s": 68.36, "cost_per_task": 0.20, "hle_diamond": 22.2, "terminal_bench_4_1": 12.6, "frontiercode": 25.2, "url": "https://artificialanalysis.ai/models/gpt-6-luna"},
+  "MiniMax-M3.1-Flash":            {"index": 29, "price_in": 0.15, "price_out": 0.60, "tok_s": 130, "ttft_s": 68.48, "cost_per_task": 0.49, "params": "428B / 23B", "hle_diamond": 28.1, "url": "https://artificialanalysis.ai/models/minimax-m3-1-flash"},
+  "GLM-5.3-Flash (Max)":           {"index": 28, "price_in": 0.15, "price_out": 0.50, "tok_s": 62,  "ttft_s": 97.93, "cost_per_task": 0.58, "params": "320B / 18B", "hle_diamond": 18.2, "gpqa": 91.2, "url": "https://artificialanalysis.ai/models/glm-5-3-flash"},
+  "MiMo-V2.6-Flash":               {"index": 27, "price_in": 0.14, "price_out": 0.28, "tok_s": 40,  "ttft_s": 28.09, "cost_per_task": 0.13, "params": "309B / 15B", "hle_diamond": 13.7, "url": "https://artificialanalysis.ai/models/mimo-v2-6-flash"},
+  "Gemini 3.5 Flash-Lite":         {"index": 12, "price_in": 0.30, "price_out": 2.50, "tok_s": 332, "ttft_s": 4.77, "cost_per_task": 0.69, "hle_diamond": 9.9, "gpqa": 83.8, "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite"}
+ },
+ "not_on_aa": ["Mistral 5 Nano", "Mistral 5 Flash", "Qwen3.8 27B", "Qwen3.6 27B", "Qwen3.6 35B A3B", "Qwen3.5 35B A3B"]
+}

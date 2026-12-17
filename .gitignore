@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+data/
+logs/
+# GPQA : les auteurs demandent de ne pas publier les questions en clair (les réponses les citent)
+results/*/gpqa.jsonl

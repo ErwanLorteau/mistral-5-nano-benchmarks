@@ -1,0 +1,323 @@
+{
+ "nano-high": {
+  "label": "Mistral 5 Nano (high)",
+  "benches": {
+   "aime2026": {
+    "n": 120,
+    "errors": 0,
+    "cost_usd": 0.15801795,
+    "mean_out_tokens": 8723.125,
+    "median_latency_s": 14.835,
+    "truncated": 0,
+    "ci95": [
+     0.9290687625956524,
+     0.9914619799012145
+    ],
+    "no_answer": 0,
+    "score": 0.975
+   },
+   "gpqa": {
+    "n": 196,
+    "errors": 0,
+    "cost_usd": 0.171977955,
+    "mean_out_tokens": 5843.9540816326535,
+    "median_latency_s": 9.195,
+    "truncated": 0,
+    "ci95": [
+     0.8715200667126564,
+     0.9491298880515169
+    ],
+    "no_answer": 1,
+    "score": 0.9183673469387755
+   },
+   "mmlupro": {
+    "n": 350,
+    "errors": 0,
+    "cost_usd": 0.1171401,
+    "mean_out_tokens": 2145.68,
+    "median_latency_s": 2.52,
+    "truncated": 0,
+    "ci95": [
+     0.8010318780398054,
+     0.8772377205602462
+    ],
+    "no_answer": 0,
+    "score": 0.8428571428571429
+   },
+   "ifeval": {
+    "n": 541,
+    "errors": 0,
+    "cost_usd": 0.1244676,
+    "mean_out_tokens": 1512.369685767098,
+    "median_latency_s": 4.3,
+    "truncated": 0,
+    "detail": {
+     "strict": {
+      "prompt_acc": 0.9279112754158965,
+      "inst_acc": 0.9532374100719424
+     },
+     "loose": {
+      "prompt_acc": 0.9426987060998152,
+      "inst_acc": 0.9628297362110312
+     },
+     "n": 541,
+     "answered": 541
+    },
+    "ci95": [
+     0.9029681538791395,
+     0.9468201148580494
+    ],
+    "score": 0.9279112754158965
+   },
+   "lcb": {
+    "n": 169,
+    "errors": 0,
+    "cost_usd": 0.31016328,
+    "mean_out_tokens": 12033.082840236686,
+    "median_latency_s": 17.29,
+    "truncated": 0,
+    "detail": {
+     "easy": {
+      "pass@1": 1.0,
+      "n": 43
+     },
+     "all": {
+      "pass@1": 0.9349112426035503,
+      "n": 169
+     },
+     "medium": {
+      "pass@1": 0.9807692307692307,
+      "n": 52
+     },
+     "hard": {
+      "pass@1": 0.8648648648648649,
+      "n": 74
+     }
+    },
+    "ci95": [
+     0.8872192205932036,
+     0.9632704763316108
+    ],
+    "score": 0.9349112426035503
+   }
+  },
+  "throughput_tok_s_median": 318.2970629141782,
+  "total_cost_usd": 0.881766885,
+  "total_requests": 1376,
+  "mean_score": 0.919809401563073
+ },
+ "nano-low": {
+  "label": "Mistral 5 Nano (low)",
+  "benches": {
+   "aime2026": {
+    "n": 120,
+    "errors": 0,
+    "cost_usd": 0.078861,
+    "mean_out_tokens": 4325.516666666666,
+    "median_latency_s": 8.61,
+    "truncated": 0,
+    "ci95": [
+     0.9174184205147198,
+     0.9869626598330794
+    ],
+    "no_answer": 0,
+    "score": 0.9666666666666667
+   },
+   "gpqa": {
+    "n": 198,
+    "errors": 0,
+    "cost_usd": 0.054807645,
+    "mean_out_tokens": 1753.530303030303,
+    "median_latency_s": 4.390000000000001,
+    "truncated": 0,
+    "ci95": [
+     0.7807541431977143,
+     0.8831327859586142
+    ],
+    "no_answer": 0,
+    "score": 0.8383838383838383
+   },
+   "mmlupro": {
+    "n": 350,
+    "errors": 0,
+    "cost_usd": 0.03376635,
+    "mean_out_tokens": 557.6085714285714,
+    "median_latency_s": 2.105,
+    "truncated": 0,
+    "ci95": [
+     0.7979318008070602,
+     0.8746855511379907
+    ],
+    "no_answer": 0,
+    "score": 0.84
+   },
+   "ifeval": {
+    "n": 541,
+    "errors": 0,
+    "cost_usd": 0.07216425,
+    "mean_out_tokens": 867.8428835489833,
+    "median_latency_s": 2.41,
+    "truncated": 0,
+    "detail": {
+     "strict": {
+      "prompt_acc": 0.8909426987060998,
+      "inst_acc": 0.9292565947242206
+     },
+     "loose": {
+      "prompt_acc": 0.9057301293900185,
+      "inst_acc": 0.9388489208633094
+     },
+     "n": 541,
+     "answered": 541
+    },
+    "ci95": [
+     0.8618672844229821,
+     0.9145051511619658
+    ],
+    "score": 0.8909426987060998
+   },
+   "lcb": {
+    "n": 175,
+    "errors": 0,
+    "cost_usd": 0.20614644000000001,
+    "mean_out_tokens": 7648.565714285714,
+    "median_latency_s": 5.95,
+    "truncated": 6,
+    "detail": {
+     "easy": {
+      "pass@1": 0.9767441860465116,
+      "n": 43
+     },
+     "all": {
+      "pass@1": 0.8869047619047619,
+      "n": 168
+     },
+     "medium": {
+      "pass@1": 0.9038461538461539,
+      "n": 52
+     },
+     "hard": {
+      "pass@1": 0.821917808219178,
+      "n": 73
+     }
+    },
+    "ci95": [
+     0.8301183131262171,
+     0.9263923338882427
+    ],
+    "score": 0.8869047619047619
+   }
+  },
+  "throughput_tok_s_median": 292.34923137564056,
+  "total_cost_usd": 0.445745685,
+  "total_requests": 1384,
+  "mean_score": 0.8845795931322733
+ },
+ "nano-max": {
+  "label": "Mistral 5 Nano (max)",
+  "benches": {
+   "aime2026": {
+    "n": 120,
+    "errors": 0,
+    "cost_usd": 0.31922895,
+    "mean_out_tokens": 17679.291666666668,
+    "median_latency_s": 38.59,
+    "truncated": 0,
+    "ci95": [
+     0.9689797289440706,
+     1.0
+    ],
+    "no_answer": 0,
+    "score": 1.0
+   },
+   "gpqa": {
+    "n": 195,
+    "errors": 0,
+    "cost_usd": 0.422113755,
+    "mean_out_tokens": 14339.015384615384,
+    "median_latency_s": 21.18,
+    "truncated": 0,
+    "ci95": [
+     0.8892932276193855,
+     0.9606295249635752
+    ],
+    "no_answer": 0,
+    "score": 0.9333333333333333
+   },
+   "mmlupro": {
+    "n": 350,
+    "errors": 0,
+    "cost_usd": 0.2276082,
+    "mean_out_tokens": 4249.834285714286,
+    "median_latency_s": 4.095000000000001,
+    "truncated": 0,
+    "ci95": [
+     0.8354401275190046,
+     0.9050041842860517
+    ],
+    "no_answer": 0,
+    "score": 0.8742857142857143
+   },
+   "ifeval": {
+    "n": 541,
+    "errors": 0,
+    "cost_usd": 0.1936236,
+    "mean_out_tokens": 2364.5693160813307,
+    "median_latency_s": 5.36,
+    "truncated": 0,
+    "detail": {
+     "strict": {
+      "prompt_acc": 0.9482439926062847,
+      "inst_acc": 0.9652278177458034
+     },
+     "loose": {
+      "prompt_acc": 0.9648798521256932,
+      "inst_acc": 0.9760191846522782
+     },
+     "n": 541,
+     "answered": 541
+    },
+    "ci95": [
+     0.9262148384405764,
+     0.9639521385303451
+    ],
+    "score": 0.9482439926062847
+   },
+   "lcb": {
+    "n": 164,
+    "errors": 0,
+    "cost_usd": 0.547254405,
+    "mean_out_tokens": 22047.73780487805,
+    "median_latency_s": 37.3,
+    "truncated": 0,
+    "detail": {
+     "easy": {
+      "pass@1": 1.0,
+      "n": 43
+     },
+     "all": {
+      "pass@1": 0.9451219512195121,
+      "n": 164
+     },
+     "medium": {
+      "pass@1": 0.9615384615384616,
+      "n": 52
+     },
+     "hard": {
+      "pass@1": 0.8985507246376812,
+      "n": 69
+     }
+    },
+    "ci95": [
+     0.8990043941380728,
+     0.9708633859593523
+    ],
+    "score": 0.9451219512195121
+   }
+  },
+  "throughput_tok_s_median": 355.8554644099627,
+  "total_cost_usd": 1.70982891,
+  "total_requests": 1370,
+  "mean_score": 0.9401969982889689
+ }
+}

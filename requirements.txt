@@ -1,0 +1,9 @@
+httpx
+datasets
+pandas
+matplotlib
+langdetect
+nltk
+immutabledict
+absl-py
+huggingface_hub
